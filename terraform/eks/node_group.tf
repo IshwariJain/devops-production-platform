@@ -12,9 +12,15 @@ resource "aws_eks_node_group" "main" {
     aws_subnet.private_subnet_b.id
   ]
 
-  instance_types = ["t3.medium"]
+  instance_types = ["c7i-flex.large"]
   capacity_type  = "ON_DEMAND"
   disk_size      = 20
+
+  depends_on = [
+    aws_route.private_nat,
+    aws_route_table_association.private_a,
+    aws_route_table_association.private_b
+  ]
 
   scaling_config {
     desired_size = 2

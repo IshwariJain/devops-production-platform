@@ -5,6 +5,11 @@ data "aws_iam_role" "eks_cluster" {
 resource "aws_eks_cluster" "main" {
   name     = "devops-production-eks"
   role_arn = data.aws_iam_role.eks_cluster.arn
+  version  = "1.35"
+
+  upgrade_policy {
+    support_type = "STANDARD"
+  }
 
   vpc_config {
     subnet_ids = [

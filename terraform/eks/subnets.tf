@@ -4,7 +4,8 @@ resource "aws_subnet" "subnet_a" {
   availability_zone = "ap-south-1a"
 
   tags = {
-    Name = "devops-subnet-a"
+    Name                     = "devops-subnet-a"
+    "kubernetes.io/role/elb" = "1"
   }
 }
 
@@ -14,7 +15,8 @@ resource "aws_subnet" "subnet_b" {
   availability_zone = "ap-south-1b"
 
   tags = {
-    Name = "devops-subnet-b"
+    Name                     = "devops-subnet-b"
+    "kubernetes.io/role/elb" = "1"
   }
 }
 
@@ -24,7 +26,8 @@ resource "aws_subnet" "private_subnet_a" {
   availability_zone = "ap-south-1a"
 
   tags = {
-    Name = "devops-private-subnet-a"
+    Name                              = "devops-private-subnet-a"
+    "kubernetes.io/role/internal-elb" = "1"
   }
 }
 
@@ -34,6 +37,7 @@ resource "aws_subnet" "private_subnet_b" {
   availability_zone = "ap-south-1b"
 
   tags = {
-    Name = "devops-private-subnet-b"
+    Name                              = "devops-private-subnet-b"
+    "kubernetes.io/role/internal-elb" = "1"
   }
 }
